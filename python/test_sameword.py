@@ -1,0 +1,69 @@
+import json
+import unittest
+from pathlib import Path
+from unicodedata import normalize
+
+from sameword import _forms, _pairs, fold, includes
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def together(letters):
+    # Like test/together.js, compare whole spellings including alternatives.
+    # These groups can overlap, e.g. ؤ matches both ء and و.
+    forms = {letter: _forms(letter) for letter in letters}
+    seen = set()
+    for letter, keys in forms.items():
+        if letter in seen:
+            continue
+        group = [other for other, variants in forms.items()
+                 if any(a == b for a, b in _pairs(keys, variants))]
+        seen.update(group)
+        if len(group) > 1:
+            yield " ".join(group)
+
+
+class SearchTests(unittest.TestCase):
+    def test_language_examples(self):
+        files = sorted((ROOT / "languages").glob("*.json"))
+        self.assertTrue(files)
+        for path in files:
+            language = json.loads(path.read_text(encoding="utf-8"))
+            for kind in ("same", "different"):
+                for row in language[kind]:
+                    text, typed = row["stored"], row["typed"]
+                    with self.subTest(language=path.stem, text=text, typed=typed):
+                        found = includes(text, typed, chinese=path.stem == "zh")
+                        self.assertEqual(found, kind == "same", row["why"])
+
+    def test_alphabets(self):
+        alphabets = json.loads((ROOT / "test" / "alphabets.json").read_text(encoding="utf-8"))
+        for code, alphabet in alphabets.items():
+            with self.subTest(language=code):
+                letters = alphabet["letters"].split()
+                for letter in letters:
+                    key = fold(letter)
+                    self.assertEqual(fold(normalize("NFD", letter)), key, letter)
+                    if letter not in ("ʼ", "ʻ"):
+                        self.assertTrue(key, letter)
+                self.assertEqual(list(together(letters)), alphabet["together"])
+                for digits in alphabet.get("digits", []):
+                    self.assertEqual(fold(digits), "0123456789")
+
+    def test_search_boundaries(self):
+        self.assertFalse(includes("an apple", "ana"))
+        self.assertFalse(includes("an apple", "  "))
+        self.assertFalse(includes("an apple", "'"))
+        for mark in ".,;:!?،؛؟。、":
+            self.assertTrue(includes("Łódź", f"  lodz{mark} "))
+        self.assertFalse(includes("Łódź", "lodz#"))
+        self.assertTrue(includes("Łódź", normalize("NFD", "Łódź")))
+
+    def test_chinese_is_optional(self):
+        self.assertNotEqual(fold("漢語"), fold("汉语"))
+        self.assertEqual(fold("漢語", chinese=True), fold("汉语", chinese=True))
+        self.assertFalse(includes("漢語", "汉语"))
+
+
+if __name__ == "__main__":
+    unittest.main()
