@@ -3,6 +3,8 @@
 ## Next
 
 - `rank()` puts a whole phrase with a mark after it, such as `New York?`, above results that only hold its words.
+- In Bengali, words such as র‌্যালি (rally) are found with and without the invisible character inside them. Their keys have changed, so compute stored `fold()` values again if you have Bengali text.
+- There is a first version for Python in [python/](python/), with `fold` and `includes`. By [@4onv](https://github.com/4onv).
 
 ## 0.2.2
 
