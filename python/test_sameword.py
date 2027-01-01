@@ -54,10 +54,16 @@ class SearchTests(unittest.TestCase):
         self.assertFalse(includes("an apple", "ana"))
         self.assertFalse(includes("an apple", "  "))
         self.assertFalse(includes("an apple", "'"))
-        for mark in ".,;:!?،؛؟。、":
+        for mark in ".,;:!?،؛؟۔।॥။።፧។։。、":
             self.assertTrue(includes("Łódź", f"  lodz{mark} "))
         self.assertFalse(includes("Łódź", "lodz#"))
         self.assertTrue(includes("Łódź", normalize("NFD", "Łódź")))
+        # Bengali for rally, with a non-joiner, with a joiner and with neither.
+        rally = ["র\u200c্যালি", "র\u200d্যালি", "র্যালি"]
+        for text in rally:
+            for typed in rally:
+                self.assertTrue(includes(text, typed))
+            self.assertEqual(fold(text), rally[2])
 
     def test_chinese_is_optional(self):
         self.assertNotEqual(fold("漢語"), fold("汉语"))
