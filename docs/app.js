@@ -24,10 +24,12 @@ function speak(next) {
 }
 
 // The search box
-const words = [...new Map(languages.flatMap((l) => [...l.same, ...l.different].map((x) => [x.stored + l.code, { word: x.stored, native: l.native }]))).values()]
+// Places people try first, next to the words of the language files.
+const PLACES = { ar: 'القاهرة الإسكندرية', cs: 'Plzeň Děčín', de: 'Zürich München Düsseldorf Österreich', el: 'Θεσσαλονίκη', es: 'Bogotá Córdoba México', fr: 'Genève Montréal', hu: 'Győr', is: 'Reykjavík', pl: 'Kraków Gdańsk Wrocław', pt: 'Brasília', ro: 'Timișoara', sv: 'Göteborg', tr: 'İzmir Eskişehir' }
+const words = [...new Map(languages.flatMap((l) => [...[...l.same, ...l.different].map((x) => x.stored), ...(PLACES[l.code]?.split(' ') ?? [])].map((word) => [word + l.code, { word, native: l.native }]))).values()]
 const strip = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-const show = (host, found, typed) => {
-  if (!found.length) return host.replaceChildren(el('p', { className: 'none', textContent: t('none') }))
+const show = (host, found, typed, tip) => {
+  if (!found.length) return host.replaceChildren(el('p', { className: 'none', textContent: t('none') }), ...(tip ? [el('p', { className: 'tip', textContent: tip })] : []))
   host.replaceChildren(el('ul', {}, ...found.slice(0, 3).map(({ word, native }) => el('li', {}, el('bdi', {}, ...(typed ? parts(word, typed).map((p) => (p.match ? el('mark', { textContent: p.text }) : p.text)) : [word])), el('small', { textContent: native, dir: 'auto' })))))
 }
 let press = () => {}, pressed = null
@@ -40,7 +42,7 @@ function search() {
   const typed = $('q').value.trim(), own = (w) => w.native === pressed?.native
   const near = (list) => [...list].sort((a, b) => own(b) - own(a) || rank(b.word, typed) - rank(a.word, typed))
   show($('plain'), typed ? near(words.filter((w) => strip(w.word).includes(strip(typed)))) : [])
-  show($('ours'), typed ? near(filter(words, typed, (w) => w.word)) : [], typed)
+  show($('ours'), typed ? near(filter(words, typed, (w) => w.word)) : [], typed, t('hint')) // the page knows only its own words
   const letters = new Set(fold(typed)), found = new Set(typed ? filter(words, typed, (w) => w.word).map((w) => w.native) : [])
   press(new Set(languages.filter((l) => { if (l === pressed) return true; const k = fold(keys[l.code]); return [...k].some((c) => letters.has(c)) && (k.length === 1 || typed && (fold(typed).includes(k) || found.has(l.native))) }).map((l) => l.code)))
 }
