@@ -1,6 +1,7 @@
 cjs/
 checks/package-lock.json
 node_modules/
+__pycache__/
 *.tgz
 .DS_Store
 scoreboard/package-lock.json

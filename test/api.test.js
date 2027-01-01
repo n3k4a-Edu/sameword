@@ -115,6 +115,12 @@ test('the spelling that was typed comes first', () => {
   assert.deepEqual([score('Zoë', 'zoë'), score('Zoë', 'zoe'), score('Zoë', 'ana')], [4.5, 4, 0])
 })
 
+test('a non-joiner before a vowel sign or a virama is no space', () => {
+  const rally = ['র\u200c্যালি', 'র\u200d্যালি', 'র্যালি'] // Bengali
+  for (const a of rally) { assert.equal(fold(a), rally[2]); for (const b of rally) assert.deepEqual(find(a, b), [[0, a.length]]) }
+  assert.equal(fold('می\u200cخواهم'), fold('می خواهم')) // between two letters it still is one
+})
+
 test('invisible characters alone find nothing and do not hang', () => {
   for (const c of ['\u200c', '\u200d', '\u200f', '\u0301', '\u0640', '"', '-', ' ', '\ufeff']) for (const text of ['', 'abc', 'می\u200cخواهم', c]) assert.ok(Array.isArray(find(text, c)))
   assert.deepEqual(find('abc', '\u200c'), [])

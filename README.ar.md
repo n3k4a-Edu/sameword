@@ -63,6 +63,8 @@ new MiniSearch({ fields: ['name'], ...miniSearchOptions })
 
 [شاهد cmdk من غيره ومعه](https://n3k4a-edu.github.io/sameword/cmdk/) جنبًا إلى جنب، أو اقرأ [كود الصفحة](examples/cmdk/main.jsx). وهناك [صفحة مثلها بـVue](https://n3k4a-edu.github.io/sameword/vue/) و[كودها](examples/vue/App.vue).
 
+وفي [python/](python/) نسخة أولى بلغة Python، فيها `fold` و`includes` بالقواعد نفسها.
+
 ## النتائج
 
 عدد اللغات التي تنجح فيها كل مكتبة نجاحًا كاملًا، وحدها ثم مع sameword. الإعدادات في [engines.js](scoreboard/engines.js).
@@ -131,10 +133,13 @@ npx sameword check ./my-search.js
 
 <table>
   <tr>
+    <td align="center" valign="top" width="160"><a href="https://github.com/4onv"><img src="https://github.com/4onv.png?size=200" width="100" height="100" alt=""><br><sub><b>4onv</b></sub></a><br><kbd>Py</kbd><br><sub><a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3A4onv">كتابة نسخة Python</a></sub></td>
     <td align="center" valign="top" width="160"><a href="https://github.com/ar-amitabh"><img src="https://github.com/ar-amitabh.png?size=200" width="100" height="100" alt=""><br><sub><b>ar-amitabh</b></sub></a><br><kbd>হ</kbd><br><sub><a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3Aar-amitabh">مراجعة البنغالية</a></sub></td>
     <td align="center" valign="top" width="160"><a href="https://github.com/brawlokan12-maker"><img src="https://github.com/brawlokan12-maker.png?size=200" width="100" height="100" alt=""><br><sub><b>brawlokan12-maker</b></sub></a><br><kbd>ı</kbd><br><sub><a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3Abrawlokan12-maker">مراجعة التركية</a></sub></td>
     <td align="center" valign="top" width="160"><a href="https://github.com/namanraii"><img src="https://github.com/namanraii.png?size=200" width="100" height="100" alt=""><br><sub><b>namanraii</b></sub></a><br><kbd>Vue</kbd><br><sub><a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3Anamanraii">كتابة مثال Vue</a></sub></td>
     <td align="center" valign="top" width="160"><a href="https://github.com/Thakonkert"><img src="https://github.com/Thakonkert.png?size=200" width="100" height="100" alt=""><br><sub><b>Thakonkert</b></sub></a><br><kbd>น้</kbd><br><sub><a href="https://github.com/n3k4a-Edu/sameword/pulls?q=is%3Apr+is%3Amerged+author%3AThakonkert">مراجعة التايلاندية</a></sub></td>
+  </tr>
+  <tr>
     <td align="center" valign="top" width="160"><a href="https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://github.com/n3k4a-Edu/sameword/raw/main/docs/you.svg" width="100" height="100" alt=""><br><sub><b>أنت</b></sub></a><br><kbd>?</kbd><br><sub>اختر لغتك</sub></td>
   </tr>
 </table>

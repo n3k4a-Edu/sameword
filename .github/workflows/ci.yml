@@ -16,3 +16,11 @@ jobs:
       - run: npm test
       - run: npm run types
         if: matrix.node == 22
+  python:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { python: ['3.10', '3.14'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '${{ matrix.python }}' }
+      - run: python -m unittest discover -s python

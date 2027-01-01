@@ -55,7 +55,8 @@ function foldUnit(unit, way) {
   if (HANGUL.test(wide)) return wide
   let out = ''
   for (let c of unit.toLowerCase().normalize('NFKD').toLowerCase()) {
-    if (DROP.test(c) || APOSTROPHE.test(c)) continue
+    // A non-joiner before a vowel or a virama is inside a letter, as in Bengali র‌্যালি (rally), so it is no space.
+    if (DROP.test(c) || APOSTROPHE.test(c) || c === '\u200c') continue
     if (DASH.test(c)) c = '-'
     else if (c > '\x7f' && DIGIT.test(c)) c = digit(c)
     c = letters.get(c) ?? c

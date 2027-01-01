@@ -33,8 +33,8 @@ _DROP = re.compile(
 )
 _APOSTROPHE = re.compile(r"['\x60\u00b4\u02b9\u02bb-\u02bf\u02c8\u2018-\u201b\u2032\u05f3\u05f4\u00b7]")
 _DASH = re.compile(r"[\u05be\u2010-\u2015\u2212]")
-# Common marks typed at the end of a search, including Arabic and CJK punctuation.
-_TERMINAL = ".,;:!?…،؛؟۔।。、！，．：；？"
+# Marks typed at the end of a search, in the scripts of the languages here.
+_TERMINAL = ".,;:!?…\u037e։׃،؛؟۔।॥๚๛၊။፡።፣፤፥፦፧፨។៕៖៚、。｡､！，．：；？"
 _INITIALS = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
 _NASAL = {
     "ङ्": "कङ", "ञ्": "चञ", "ण्": "टण", "न्": "तन", "म्": "पम",
@@ -93,7 +93,8 @@ def _unit_key(unit, way):
 
     result = []
     for c in normalize("NFKD", lower).lower():
-        if _DROP.match(c) or _APOSTROPHE.match(c):
+        # A non-joiner before a vowel or a virama is inside a letter, as in Bengali র‌্যালি (rally).
+        if _DROP.match(c) or _APOSTROPHE.match(c) or c == "\u200c":
             continue
         if _DASH.match(c):
             c = "-"
