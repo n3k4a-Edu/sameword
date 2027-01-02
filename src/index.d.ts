@@ -8,7 +8,7 @@ export function same(a: string, b: string): boolean
 export function parts(text: string, typed: string): { text: string; match: boolean }[]
 /** How well `typed` fits: 4 the whole text, 3 its start, 2 the start of a word, 1 inside a word or its words apart, 0 not at all. One less, but not 0, when it fits only without the mark at its end: "Cairo?" for Cairo. */
 export function rank(text: string, typed: string): 0 | 1 | 2 | 3 | 4
-/** `rank`, and a half more when the text has the very letters that were typed. Sort by it, highest first. */
+/** `rank`, and up to a half more: 0.3 when whole words fit, so that `cafe` finds "Café Central" before "Cafeteria", and 0.2 when the text has the very letters that were typed. Sort by it, highest first. */
 export function score(text: string, typed: string): number
 /** The items that contain every typed word, best first. */
 export function filter<T>(items: Iterable<T>, typed: string, text?: (item: T) => string): T[]

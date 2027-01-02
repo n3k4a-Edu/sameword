@@ -267,14 +267,18 @@ function articled(text, typed) {
   return []
 }
 
+/** Where `typed` is in `text`, with everything that was typed. */
+function places(text, typed) {
+  for (const look of [direct, joined, articled]) { const hits = look(text, typed); if (hits.length) return hits }
+  return []
+}
+
 /** Every place `typed` occurs in `text`, as [start, end] positions in the original text. */
 export function find(text, typed) {
   text = string(text); typed = string(typed).trim()
   if (!typed) return []
-  const hits = direct(text, typed)
-  if (hits.length) return hits
-  const spaced = joined(text, typed), others = spaced.length ? spaced : articled(text, typed), words = unmarked(typed)
-  return others.length || words === typed ? others : find(text, words)
+  const hits = places(text, typed), words = unmarked(typed)
+  return hits.length || words === typed ? hits : find(text, words)
 }
 
 /** Whether `typed` occurs in `text`. */
@@ -315,12 +319,17 @@ function fit(text, typed) {
   return words.length > 1 && words.every((w) => direct(text, w).length || articled(text, w).length) ? 1 : 0
 }
 
-/** `rank`, and a half more when the text has the very letters that were typed. Sort by it, highest first. */
+/** Whether `typed` is in `text` as whole words, not only as the start or the middle of longer ones. */
+const whole = (text, typed) => places(text, typed).some(([a, b]) => !/[\p{L}\p{M}\p{N}]$/u.test(text.slice(Math.max(0, a - 2), a)) && !LETTER_LIKE.test(String.fromCodePoint(text.codePointAt(b) ?? 32)))
+
+/** `rank`, and up to a half more: 0.3 when whole words fit, so that علي comes before عليا, and 0.2 when the text has the very letters that were typed. Sort by it, highest first. */
 export function score(text, typed) {
+  text = string(text); typed = string(typed).trim()
   const r = rank(text, typed)
   if (!r) return 0
-  const low = plain(string(text))
-  return plain(string(typed)).split(/\s+/u).every((w) => low.includes(w)) ? r + 0.5 : r
+  const words = typed.split(/\s+/u), low = plain(text)
+  const entire = r === 4 || whole(text, typed) || (words.length > 1 && words.every((w) => whole(text, w)))
+  return r + (entire ? 0.3 : 0) + (plain(typed).split(/\s+/u).every((w) => low.includes(w)) ? 0.2 : 0)
 }
 
 /** The items that contain every typed word, best first. */
