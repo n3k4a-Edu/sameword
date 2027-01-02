@@ -1,6 +1,6 @@
 {
   "name": "sameword",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Search that finds the word however people type it, in 75 languages. And a test that shows which languages your search gets wrong.",
   "keywords": ["search", "accent-insensitive", "diacritics", "remove-accents", "i18n", "internationalization", "unicode", "normalize", "arabic", "hebrew", "persian", "turkish", "hindi", "japanese", "korean", "chinese", "vietnamese", "highlight", "filter", "autocomplete", "combobox", "cmdk", "fuse.js", "match-sorter", "conformance", "test-suite"],
   "license": "MIT",

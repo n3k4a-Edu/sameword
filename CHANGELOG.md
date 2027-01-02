@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.2.3
 
 - Arabic names are found with and without the article: الشرقاوي finds شرقاوي, and احمد شرقاوي finds أحمد الشرقاوي. Asked for by a reader on Reddit. `fold()` still keeps the article. The Python version does it too, by [Blessing-co](https://github.com/Blessing-co).
 - ٱ (alef wasla) is found by a plain alef: الله finds ٱلله. Its key has changed, so compute stored `fold()` values again if your text has that letter, as the Quran does.
