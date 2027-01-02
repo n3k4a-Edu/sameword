@@ -74,6 +74,7 @@ class SearchTests(unittest.TestCase):
             ("محمد السيد", "محمد سيد"),
             ("الشَّرقاوي؟", "شرقاوي"),
             ("ٱلرحمن", "رَحْمٰن"),
+            ("الالعاب", "ألعاب"),
         ]:
             with self.subTest(typed=typed, text=text):
                 self.assertTrue(includes(text, typed), f"{typed} finds {text}")
@@ -86,6 +87,8 @@ class SearchTests(unittest.TestCase):
             ("الياس", "ياسمين"),
             ("العين", "معين"),
             ("الماني", "مانيلا"),
+            ("الالهام", "هام"),
+            ("اللـه", "له"),
         ]:
             with self.subTest(typed=typed, text=text):
                 self.assertFalse(includes(text, typed), f"{typed} does not find {text}")
