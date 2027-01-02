@@ -54,7 +54,7 @@ fold('Łódź')                            // 'lodz', a key to store and search 
 
 It runs in Node 20 and later and in browsers since 2020, with `import` or `require`, and has its own TypeScript types.
 
-If you store `fold()` in a database, compute the column again when you update sameword. The [changelog](CHANGELOG.md) says when keys have changed. In Python, [python/](python/) has `fold` and `includes` with the same rules.
+If you store `fold()` in a database, compute the column again when you update sameword. The [changelog](CHANGELOG.md) says when keys have changed. In Python, [python/](python/) has `fold`, `folds`, `includes` and `same` with the same rules.
 
 Simplified and traditional Chinese find each other once you add their table, which is 16 KB gzipped:
 

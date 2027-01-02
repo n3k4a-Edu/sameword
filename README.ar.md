@@ -63,7 +63,7 @@ new MiniSearch({ fields: ['name'], ...miniSearchOptions })
 
 [شاهد cmdk من غيره ومعه](https://n3k4a-edu.github.io/sameword/cmdk/) جنبًا إلى جنب، أو اقرأ [كود الصفحة](examples/cmdk/main.jsx). وهناك [صفحة مثلها بـVue](https://n3k4a-edu.github.io/sameword/vue/) و[كودها](examples/vue/App.vue).
 
-وفي [python/](python/) نسخة أولى بلغة Python، فيها `fold` و`includes` بالقواعد نفسها.
+وفي [python/](python/) نسخة أولى بلغة Python، فيها `fold` و`folds` و`includes` و`same` بالقواعد نفسها.
 
 ## النتائج
 
