@@ -4,7 +4,7 @@
 
 <p align="center"><b>بحث يجد الكلمة كيفما كُتبت.</b><br>75 لغة، من غير أي اعتماديات، وحجمه 4.1 كيلوبايت بعد الضغط.</p>
 
-<p align="center" dir="ltr"><a href="https://www.npmjs.com/package/sameword"><img src="https://img.shields.io/npm/v/sameword?label=npm&color=17160f" alt="npm version"></a> <a href="https://github.com/n3k4a-Edu/sameword/actions/workflows/ci.yml"><img src="https://github.com/n3k4a-Edu/sameword/actions/workflows/ci.yml/badge.svg" alt="Tests"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-17160f" alt="MIT license"></a></p>
+<p align="center" dir="ltr"><a href="https://www.npmjs.com/package/sameword"><img src="https://img.shields.io/npm/v/sameword?label=npm&color=17160f" alt="npm version"></a> <a href="https://www.npmjs.com/package/sameword"><img src="https://img.shields.io/npm/dm/sameword?label=downloads&color=17160f" alt="npm downloads in the last month"></a> <a href="https://github.com/n3k4a-Edu/sameword/actions/workflows/ci.yml"><img src="https://github.com/n3k4a-Edu/sameword/actions/workflows/ci.yml/badge.svg" alt="Tests"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-17160f" alt="MIT license"></a> <a href="https://github.com/n3k4a-Edu/sameword/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/n3k4a-Edu/sameword/good%20first%20issue?label=good%20first%20issues&color=17160f" alt="Open good first issues"></a></p>
 
 <p align="center"><a href="https://n3k4a-edu.github.io/sameword/">جرّبه</a> · <a href="#أضفه-إلى-بحثك">أضفه إلى بحثك</a> · <a href="#اختبر-بحثك">اختبر بحثك</a> · <a href="CONTRIBUTING.md">راجع لغتك</a> · <a href="README.md">English</a></p>
 
