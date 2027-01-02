@@ -142,6 +142,11 @@ def fold(text, *, chinese=False):
     return _forms(text, chinese, ("main",))[0]
 
 
+def folds(text, *, chinese=False):
+    """Return distinct search keys in spelling order, main key first."""
+    return list(dict.fromkeys(_forms(text, chinese)))
+
+
 def _pairs(text, query):
     main, other, latin = text
     key, alt, roman = query
