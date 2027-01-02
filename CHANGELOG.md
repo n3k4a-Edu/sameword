@@ -2,7 +2,7 @@
 
 ## Next
 
-- Arabic names are found with and without the article: الشرقاوي finds شرقاوي, and احمد شرقاوي finds أحمد الشرقاوي. Asked for by a reader on Reddit. `fold()` still keeps the article, and the Python version does not do this yet.
+- Arabic names are found with and without the article: الشرقاوي finds شرقاوي, and احمد شرقاوي finds أحمد الشرقاوي. Asked for by a reader on Reddit. `fold()` still keeps the article. The Python version does it too, by [Blessing-co](https://github.com/Blessing-co).
 - ٱ (alef wasla) is found by a plain alef: الله finds ٱلله. Its key has changed, so compute stored `fold()` values again if your text has that letter, as the Quran does.
 - `rank()` puts a whole phrase with a mark after it, such as `New York?`, above results that only hold its words.
 - In Bengali, words such as র‌্যালি (rally) are found with and without the invisible character inside them. Their keys have changed, so compute stored `fold()` values again if you have Bengali text.

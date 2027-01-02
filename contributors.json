@@ -1,4 +1,5 @@
 [
   { "login": "namanraii", "key": "Vue", "en": "wrote the Vue example", "ar": "كتابة مثال Vue" },
-  { "login": "4onv", "key": "Py", "en": "wrote the Python version", "ar": "كتابة نسخة Python" }
+  { "login": "4onv", "key": "Py", "en": "wrote the Python version", "ar": "كتابة نسخة Python" },
+  { "login": "Blessing-co", "key": "ال", "en": "taught Python the Arabic article", "ar": "إضافة ال التعريف إلى نسخة Python" }
 ]
