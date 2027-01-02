@@ -47,7 +47,7 @@ fold('Łódź')                            // 'lodz', a key to store and search 
 | `parts(text, typed)` | the text cut into pieces, each with `match: true` or `false`, for highlighting |
 | `find(text, typed)` | the positions of every match in the original text |
 | `rank(text, typed)` | 4 the whole text, 3 its start, 2 the start of a word, 1 anywhere else, 0 not found |
-| `score(text, typed)` | `rank`, and a half more when the spelling is the one that was typed: "far" before "får" |
+| `score(text, typed)` | `rank`, and up to a half more: whole words come before longer ones, "Café Central" before "Cafeteria", and then the spelling that was typed, "far" before "får" |
 | `same(a, b)` | whether two words are one word, typed differently |
 | `fold(text)`, `folds(text)` | the main form a text is compared by, and all of its forms |
 | `use(rules)` | adds letter rules, such as the Chinese table below |

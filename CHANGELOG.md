@@ -4,6 +4,7 @@
 
 - Arabic names are found with and without the article: الشرقاوي finds شرقاوي, and احمد شرقاوي finds أحمد الشرقاوي. Asked for by a reader on Reddit. `fold()` still keeps the article. The Python version does it too, by [Blessing-co](https://github.com/Blessing-co).
 - ٱ (alef wasla) is found by a plain alef: الله finds ٱلله. Its key has changed, so compute stored `fold()` values again if your text has that letter, as the Quran does.
+- `filter()` and `score()` put whole words before longer ones: `cafe` finds Café Central before Cafeteria, and علي finds على حسن before عليا محمد. `score()` still goes up to 4.5. 231 Arabic names are now tested for wrong results: of all their pairs only يسري and يسرى are taken for one. The idea came from a reader on Reddit.
 - `rank()` puts a whole phrase with a mark after it, such as `New York?`, above results that only hold its words.
 - In Bengali, words such as র‌্যালি (rally) are found with and without the invisible character inside them. Their keys have changed, so compute stored `fold()` values again if you have Bengali text.
 - There is a first version for Python in [python/](python/), with `fold`, `folds`, `includes` and `same`. By [@4onv](https://github.com/4onv), with `folds` by [77sorryz](https://github.com/77sorryz) and `same` by [Blessing-co](https://github.com/Blessing-co).
