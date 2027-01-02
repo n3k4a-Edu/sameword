@@ -3,14 +3,15 @@
 Run Python from this folder. The module reads the repository’s [language rules](../languages/) and uses only the standard library.
 
 ```python
-from sameword import fold, includes
+from sameword import fold, folds, includes
 
+assert folds("Müller") == ["muller", "mueller"]
 assert fold("Łódź") == "lodz"
 assert includes("Łódź", "lodz")
 assert includes("漢語", "汉语", chinese=True)
 ```
 
-Use `fold(text)` for a stored search key. Keep the original text for display and recompute keys when the rules change. Use `includes(text, typed)` to search the original text. It also tries alternate spellings and transliteration where a language defines them. An empty or whitespace-only query returns `False`.
+Use `fold(text)` for a stored search key. Use `folds(text)` to store each distinct spelling with the main key first. Keep the original text for display and recompute keys when the rules change. Use `includes(text, typed)` to search the original text. It also tries alternate spellings and transliteration where a language defines them. An empty or whitespace-only query returns `False`.
 
 The Python version ignores common punctuation at the end of a query, such as `?`, `؟` and `。`. Its list is shorter than the Unicode terminal punctuation set used in JavaScript.
 

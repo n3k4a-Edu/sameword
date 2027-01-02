@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unicodedata import normalize
 
-from sameword import _forms, _pairs, fold, includes, same
+from sameword import _forms, _pairs, fold, folds, includes, same
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,6 +24,12 @@ def together(letters):
 
 
 class SearchTests(unittest.TestCase):
+    def test_folds(self):
+        self.assertEqual(folds("Müller"), ["muller", "mueller"])
+        self.assertEqual(folds("Нови"), ["нови", "novi"])
+        self.assertEqual(folds("abc"), ["abc"])
+        self.assertEqual(folds("漢語", chinese=True), folds("汉语"))
+
     def test_language_examples(self):
         files = sorted((ROOT / "languages").glob("*.json"))
         self.assertTrue(files)
