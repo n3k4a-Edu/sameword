@@ -2,7 +2,7 @@
   "language": "Arabic",
   "native": "العربية",
   "reviewedBy": [],
-  "letters": { "ة": "ه", "ى": "ي", "ؤ": "ء", "ئ": "ء" },
+  "letters": { "ة": "ه", "ى": "ي", "ؤ": "ء", "ئ": "ء", "ٱ": "ا" },
   "also": { "ؤ": "و", "ئ": "ي" },
   "same": [
     { "typed": "احمد", "stored": "أحمد", "why": "hamza on alef is usually not typed" },
@@ -14,6 +14,7 @@
     { "typed": "محمد", "stored": "مُحَمَّد", "why": "vowel marks are rarely typed" },
     { "typed": "كتاب", "stored": "كـــتاب", "why": "tatweel only stretches the word" },
     { "typed": "الله", "stored": "ﷲ", "why": "one character for the whole word" },
+    { "typed": "الله", "stored": "ٱلله", "why": "alef wasla is not on the keyboard" },
     { "typed": "2026", "stored": "٢٠٢٦", "why": "Arabic-Indic digits" },
     { "typed": "عبدالرحمن", "stored": "عبد الرحمن", "why": "names are written joined or with a space" },
     { "typed": "أبو بكر", "stored": "أبوبكر", "why": "names are written joined or with a space" }
