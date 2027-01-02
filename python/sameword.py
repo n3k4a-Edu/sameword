@@ -302,3 +302,25 @@ def same(text, typed, *, chinese=False):
     text = ("" if text is None else str(text)).strip()
     typed = ("" if typed is None else str(typed)).strip()
     return any(key == needle for key, needle in _pairs(_forms(text, chinese), _forms(typed, chinese)))
+
+
+def search(items, typed, *, key=None, chinese=False):
+    """Return matching items in stable order by exact, prefix, phrase and word matches."""
+    typed = typed.strip()
+    if not typed:
+        return list(items)
+
+    needle = fold(typed, chinese=chinese)
+    words = typed.split()
+    exact, prefix, phrase, scattered = [], [], [], []
+    for item in items:
+        text = item if key is None else key(item)
+        if same(text, typed, chinese=chinese):
+            exact.append(item)
+        elif needle and fold(text, chinese=chinese).startswith(needle):
+            prefix.append(item)
+        elif includes(text, typed, chinese=chinese):
+            phrase.append(item)
+        elif len(words) > 1 and all(includes(text, word, chinese=chinese) for word in words):
+            scattered.append(item)
+    return exact + prefix + phrase + scattered

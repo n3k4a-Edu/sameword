@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unicodedata import normalize
 
-from sameword import _forms, _pairs, fold, folds, includes, same
+from sameword import _forms, _pairs, fold, folds, includes, same, search
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -86,6 +86,20 @@ class SearchTests(unittest.TestCase):
                 self.assertFalse(same(b, a), f"{b} is not the same as {a}")
         self.assertFalse(same("漢語", "汉语"))
         self.assertTrue(same("漢語", "汉语", chinese=True))
+
+    def test_search_ranking(self):
+        people = ["Anna Zoë", "Zoë Müller", "Zoë", "Zoë Lee", "Ben"]
+        self.assertEqual(search(people, " zoe "), ["Zoë", "Zoë Müller", "Zoë Lee", "Anna Zoë"])
+        self.assertEqual(search(people, "mueller zoe"), ["Zoë Müller"])
+        self.assertEqual(search(people, "  "), people)
+        names = ["Lee Zoë", "Anna Zoë Lee", "Zoë Lee Smith", "Zoë Lee"]
+        self.assertEqual(search(names, "zoe lee"), names[::-1])
+
+    def test_search_key_and_chinese(self):
+        cities = [{"name": "Łódź"}, {"name": "Paris"}]
+        self.assertEqual(search(cities, "lodz", key=lambda c: c["name"]), [cities[0]])
+        self.assertEqual(search(["漢語"], "汉语"), [])
+        self.assertEqual(search(["漢語"], "汉语", chinese=True), ["漢語"])
 
     def test_search_boundaries(self):
         self.assertFalse(includes("an apple", "ana"))
