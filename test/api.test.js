@@ -112,7 +112,9 @@ test('a Korean syllable in pieces is found by its first consonants', () => {
 
 test('the spelling that was typed comes first', () => {
   assert.deepEqual(filter(['far', 'får'], 'får'), ['får', 'far']); assert.deepEqual(filter(['far', 'får'], 'far'), ['far', 'får'])
-  assert.deepEqual([score('Zoë', 'zoë'), score('Zoë', 'zoe'), score('Zoë', 'ana')], [4.5, 4, 0])
+  assert.deepEqual([score('Zoë', 'zoë'), score('Zoë', 'zoe'), score('Zoë', 'ana')], [4.5, 4.3, 0])
+  assert.deepEqual(filter(['Cafeteria', 'Café Central', 'Cafés', 'Decaf', 'cafe'], 'cafe'), ['cafe', 'Café Central', 'Cafeteria', 'Cafés'])
+  assert.deepEqual(filter(['Annabel Lee', 'Lee, Anna', 'Lee Annabel'], 'anna lee'), ['Lee, Anna', 'Annabel Lee', 'Lee Annabel'])
 })
 
 test('a non-joiner before a vowel sign or a virama is no space', () => {
