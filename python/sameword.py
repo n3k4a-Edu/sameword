@@ -203,6 +203,70 @@ def _joined(text, typed):
     return False
 
 
+def _letter_like(c):
+    return bool(c) and category(c)[0] in "LMN"
+
+
+def _has_three_letters(text, start):
+    count = 0
+    for ch in text[start:]:
+        kind = category(ch)[0]
+        if kind == "L":
+            count += 1
+            if count >= 3:
+                return True
+        elif kind != "M" and ch != "\u0640":
+            return False
+    return False
+
+
+def _without_articles(text):
+    text = normalize("NFC", text)
+    out = []
+    i = 0
+    changed = False
+    while i < len(text):
+        if text[i] in "\u0627\u0671" and not _letter_like(out[-1] if out else ""):
+            cluster = i + 1
+            while cluster < len(text) and category(text[cluster])[0] == "M":
+                cluster += 1
+            first = normalize("NFKC", text[i:cluster])[:1]
+            lam = cluster
+            while lam < len(text) and (category(text[lam])[0] == "M" or text[lam] == "\u0640"):
+                lam += 1
+            if (first in ("\u0627", "\u0671") and lam < len(text) and text[lam] == "\u0644"
+                    and _has_three_letters(text, lam + 1)):
+                i = lam + 1
+                changed = True
+                continue
+        out.append(text[i])
+        i += 1
+    return "".join(out) if changed else text
+
+
+def _articled(text, typed, chinese):
+    bare_text = _without_articles(text)
+    bare_typed = _without_articles(typed)
+    if bare_text == text and bare_typed == typed:
+        return False
+    text_forms = _forms(bare_text, chinese)
+    typed_forms = _forms(bare_typed, chinese)
+    final = typed_forms[0].rsplit(" ", 1)[-1]
+    original = _forms(typed, chinese)[0].rsplit(" ", 1)[-1]
+    whole = len(final) < 5 and final != original
+    for key, needle in _pairs(text_forms, typed_forms):
+        if not needle:
+            continue
+        pos = key.find(needle)
+        while pos >= 0:
+            stop = pos + len(needle)
+            if (pos == 0 or not _letter_like(key[pos - 1])) and not (
+                    whole and stop < len(key) and _letter_like(key[stop])):
+                return True
+            pos = key.find(needle, pos + 1)
+    return False
+
+
 def includes(text, typed, *, chinese=False):
     """Return whether the query occurs in the text using any supported spelling."""
     typed = typed.strip()
@@ -217,6 +281,8 @@ def includes(text, typed, *, chinese=False):
     for key, needle in _pairs(source, query):
         if _direct(key, needle) or _joined(key, needle):
             return True
+    if _articled(text, typed, chinese):
+        return True
     end = len(typed)
     while end and (typed[end - 1].isspace() or typed[end - 1] in _TERMINAL):
         end -= 1

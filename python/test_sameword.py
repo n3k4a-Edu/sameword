@@ -65,6 +65,31 @@ class SearchTests(unittest.TestCase):
                 self.assertTrue(includes(text, typed))
             self.assertEqual(fold(text), rally[2])
 
+    def test_arabic_article(self):
+        for typed, text in [
+            ("الشرقاوي", "شرقاوي"),
+            ("احمد شرقاوي", "أحمد الشرقاوي"),
+            ("احمد الشرقاوي", "أحمد شرقاوي"),
+            ("محمد سيد", "محمد السيد"),
+            ("محمد السيد", "محمد سيد"),
+            ("الشَّرقاوي؟", "شرقاوي"),
+            ("ٱلرحمن", "رَحْمٰن"),
+        ]:
+            with self.subTest(typed=typed, text=text):
+                self.assertTrue(includes(text, typed), f"{typed} finds {text}")
+        for typed, text in [
+            ("إلهام", "هام"),
+            (normalize("NFD", "إلهام"), "هام"),
+            (normalize("NFD", "أَلوان"), "وان"),
+            ("الان", "أن"),
+            ("الله", "له"),
+            ("الياس", "ياسمين"),
+            ("العين", "معين"),
+            ("الماني", "مانيلا"),
+        ]:
+            with self.subTest(typed=typed, text=text):
+                self.assertFalse(includes(text, typed), f"{typed} does not find {text}")
+
     def test_chinese_is_optional(self):
         self.assertNotEqual(fold("漢語"), fold("汉语"))
         self.assertEqual(fold("漢語", chinese=True), fold("汉语", chinese=True))
