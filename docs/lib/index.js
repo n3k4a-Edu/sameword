@@ -228,14 +228,53 @@ function unmarked(typed) {
   return typed.slice(0, end)
 }
 
+// A family name is written with or without the article: الشرقاوي and شرقاوي. Three letters have to follow it, or الآن (now) would find every أن (that).
+const THREE = /^\p{L}{3}/u
+
+/** A form without the article at the start of its words, or the very same form. The ال of إلهام has a hamza, so it is part of the name. */
+function bare(text, form) {
+  const { key, from } = form, at = []
+  let out = '', last = 0
+  for (let p = key.indexOf(ARTICLE); p > -1; p = key.indexOf(ARTICLE, p + 2)) {
+    const raw = from ? from[p] : p
+    if ((p && LETTER_LIKE.test(key[p - 1])) || !THREE.test(key.slice(p + 2, p + 5)) || !'اٱ'.includes(text.slice(raw, raw + 6).normalize('NFKC')[0])) continue
+    for (; last < p; last++) { out += key[last]; at.push(from ? from[last] : last) }
+    last = p + 2
+  }
+  if (!last) return form
+  for (; last < key.length; last++) { out += key[last]; at.push(from ? from[last] : last) }
+  return { key: out, from: at }
+}
+
+/** The places that fit once the article is left out on both sides. They begin where a word begins. Up to four letters have to fit to the end of the word, or الماني (German) finds Manila. */
+function articled(text, typed) {
+  const strip = (s) => read(s).reduce((list, form, i, all) => [...list, i && form === all[i - 1] ? list[i - 1] : bare(s, form)], [])
+  const q = strip(typed), cut = q[LETTER] !== read(typed)[LETTER]
+  if (!cut && !(/\s/u.test(typed) && text.includes('ل'))) return []
+  const t = strip(text)
+  if (!cut && t[LETTER] === read(text)[LETTER]) return []
+  const final = (form) => form.key.slice(form.key.lastIndexOf(' ') + 1)
+  const whole = final(q[LETTER]).length < 5 && final(q[LETTER]) !== final(read(typed)[LETTER])
+  for (const [{ key, from }, needle] of pairs(t, q)) {
+    const hits = []
+    for (let p = key.indexOf(needle); p > -1; p = key.indexOf(needle, p + 1)) {
+      const stop = p + needle.length
+      if ((p && LETTER_LIKE.test(key[p - 1])) || (whole && stop < key.length && LETTER_LIKE.test(key[stop]))) continue
+      add(hits, place(from, p, stop, text.length))
+    }
+    if (hits.length) return hits
+  }
+  return []
+}
+
 /** Every place `typed` occurs in `text`, as [start, end] positions in the original text. */
 export function find(text, typed) {
   text = string(text); typed = string(typed).trim()
   if (!typed) return []
   const hits = direct(text, typed)
   if (hits.length) return hits
-  const spaced = joined(text, typed), words = unmarked(typed)
-  return spaced.length || words === typed ? spaced : find(text, words)
+  const spaced = joined(text, typed), others = spaced.length ? spaced : articled(text, typed), words = unmarked(typed)
+  return others.length || words === typed ? others : find(text, words)
 }
 
 /** Whether `typed` occurs in `text`. */
@@ -271,8 +310,9 @@ function fit(text, typed) {
   if (hits.length) return equal(text, typed) ? 4 : hits[0][0] === 0 ? 3 : hits.some(([a]) => !LETTER_LIKE.test(text[a - 1])) ? 2 : 1
   const spaced = joined(text, typed)
   if (spaced.length) return spaced[0][1] - spaced[0][0] === text.length ? 4 : 2
+  if (articled(text, typed).length) return 2
   const words = typed.split(/\s+/u).map(unmarked).filter(Boolean)
-  return words.length > 1 && words.every((w) => direct(text, w).length) ? 1 : 0
+  return words.length > 1 && words.every((w) => direct(text, w).length || articled(text, w).length) ? 1 : 0
 }
 
 /** `rank`, and a half more when the text has the very letters that were typed. Sort by it, highest first. */

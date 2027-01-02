@@ -1,6 +1,6 @@
 <p align="center"><a href="https://n3k4a-edu.github.io/sameword/"><img src="docs/banner.png" alt="A keyboard with one key for each of 75 languages. Typing the Arabic word without its hamza finds the word with it." width="100%"></a></p>
 
-<p align="center"><b>Search that finds the word, however people type it.</b><br>75 languages, no dependencies, 3.6 KB gzipped.</p>
+<p align="center"><b>Search that finds the word, however people type it.</b><br>75 languages, no dependencies, 4.1 KB gzipped.</p>
 
 <p align="center"><a href="https://www.npmjs.com/package/sameword"><img src="https://img.shields.io/npm/v/sameword?label=npm&color=17160f" alt="npm version"></a> <a href="https://github.com/n3k4a-Edu/sameword/actions/workflows/ci.yml"><img src="https://github.com/n3k4a-Edu/sameword/actions/workflows/ci.yml/badge.svg" alt="Tests"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-17160f" alt="MIT license"></a></p>
 
@@ -95,21 +95,21 @@ How many languages each library gets completely right, on its own and with samew
 <!-- scoreboard -->
 | | Downloads a month | Languages right | With sameword | Words not found | Words confused |
 |---|--:|--:|--:|--:|--:|
-| [cmdk](https://www.npmjs.com/package/cmdk) | 224M | 2 | **74** | 162 | 16 |
-| [fuzzysort](https://www.npmjs.com/package/fuzzysort) | 100M | 32 | **69** | 83 | 3 |
-| [fuse.js](https://www.npmjs.com/package/fuse.js) | 88M | 25 | **70** | 98 | 18 |
-| [remove-accents](https://www.npmjs.com/package/remove-accents) | 73M | 26 |  | 116 | 3 |
-| [react-select](https://www.npmjs.com/package/react-select) | 51M | 24 | **74** | 118 | 0 |
-| [minisearch](https://www.npmjs.com/package/minisearch) | 32M | 1 | **71** | 177 | 0 |
-| [diacritics](https://www.npmjs.com/package/diacritics) | 21M | 25 |  | 114 | 0 |
-| [match-sorter](https://www.npmjs.com/package/match-sorter) | 21M | 28 | **67** | 104 | 3 |
-| [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 23 | **70** | 87 | 17 |
+| [cmdk](https://www.npmjs.com/package/cmdk) | 222M | 2 | **74** | 163 | 16 |
+| [fuzzysort](https://www.npmjs.com/package/fuzzysort) | 99M | 32 | **69** | 84 | 3 |
+| [fuse.js](https://www.npmjs.com/package/fuse.js) | 85M | 25 | **70** | 99 | 18 |
+| [remove-accents](https://www.npmjs.com/package/remove-accents) | 71M | 26 |  | 117 | 3 |
+| [react-select](https://www.npmjs.com/package/react-select) | 50M | 24 | **74** | 119 | 0 |
+| [minisearch](https://www.npmjs.com/package/minisearch) | 32M | 1 | **71** | 178 | 0 |
+| [diacritics](https://www.npmjs.com/package/diacritics) | 21M | 25 |  | 115 | 0 |
+| [match-sorter](https://www.npmjs.com/package/match-sorter) | 20M | 28 | **67** | 105 | 3 |
+| [flexsearch](https://www.npmjs.com/package/flexsearch) | 6M | 23 | **70** | 88 | 17 |
 | [@stll/text-normalize](https://www.npmjs.com/package/@stll/text-normalize) | 18K | 28 |  | 80 | 5 |
-| [accent-folding](https://www.npmjs.com/package/accent-folding) | 8K | 27 |  | 109 | 0 |
-| [@talkbar/search-text](https://www.npmjs.com/package/@talkbar/search-text) | 251 | 28 |  | 87 | 1 |
-| `Intl.Collator` |  | 30 |  | 81 | 3 |
-| `normalize("NFD")` |  | 22 |  | 119 | 4 |
-| `normalize("NFD") and \p{M}` |  | 21 |  | 110 | 18 |
+| [accent-folding](https://www.npmjs.com/package/accent-folding) | 8K | 27 |  | 110 | 0 |
+| [@talkbar/search-text](https://www.npmjs.com/package/@talkbar/search-text) | 251 | 28 |  | 88 | 1 |
+| `Intl.Collator` |  | 30 |  | 82 | 3 |
+| `normalize("NFD")` |  | 22 |  | 120 | 4 |
+| `normalize("NFD") and \p{M}` |  | 21 |  | 111 | 18 |
 | **sameword** |  | 74 |  | 2 | 0 |
 <!-- /scoreboard -->
 
@@ -167,6 +167,7 @@ Each language is one small file, and most of them still need someone who reads a
 - It does not know word forms: "run" does not find "ran".
 - It is generous with accents. Typing "año" also finds "ano", after the exact spelling. In Vietnamese, where tone marks carry much of the meaning, this brings many words together.
 - It is generous with spaces too. When nothing else fits, "notable" finds "no table".
+- In Arabic it also tries a word without its article. When nothing else fits, الشرقاوي finds شرقاوي.
 - It does not guess the language, so every rule holds for all of them. "ü" is also "ue" in Turkish names.
 
 ## Contributors
