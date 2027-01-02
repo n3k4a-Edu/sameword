@@ -144,6 +144,21 @@ test('a long list is searched quickly', () => {
   assert.ok(performance.now() - start < 1000)
 })
 
+// Asked for by a reader on Reddit: a family name is stored with the article or without it.
+test('the Arabic article may be left out or added', () => {
+  for (const [typed, text] of [['الشرقاوي', 'شرقاوي'], ['احمد شرقاوي', 'أحمد الشرقاوي'], ['احمد الشرقاوي', 'أحمد شرقاوي'], ['محمد سيد', 'محمد السيد'], ['محمد السيد', 'محمد سيد'], ['الشَّرقاوي؟', 'شرقاوي'], ['ٱلرحمن', 'رَحْمٰن']]) {
+    assert.ok(includes(text, typed), `${typed} finds ${text}`); assert.ok(rank(text, typed) > 0, typed)
+  }
+  assert.equal(marked('السيد أَحْمَد الشَّرْقَاوِيّ هنا', 'احمد شرقاوي'), 'السيد [أَحْمَد الشَّرْقَاوِيّ] هنا')
+  assert.deepEqual(find('محمد شرقاوي'.normalize('NFD'), 'الشرقاوي'), [[5, 11]])
+  // What is written as it was typed comes first.
+  assert.deepEqual(filter(['شرقاوي', 'أحمد شرقاوي', 'الشرقاوي', 'حسن'], 'الشرقاوي'), ['الشرقاوي', 'شرقاوي', 'أحمد شرقاوي'])
+  assert.deepEqual(filter(['أحمد شرقاوي'], 'الشرقاوي احمد'), ['أحمد شرقاوي'])
+  // ال with a hamza is part of a word, and so is the one in الآن (now) and الله.
+  for (const [typed, text] of [['إلهام', 'هام'], ['إلهام'.normalize('NFD'), 'هام'], ['أَلوان'.normalize('NFD'), 'وان'], ['الان', 'أن'], ['الله', 'له'], ['الياس', 'ياسمين'], ['العين', 'معين'], ['الماني', 'مانيلا']]) assert.ok(!includes(text, typed), `${typed} does not find ${text}`)
+  assert.ok(!same('الشرقاوي', 'شرقاوي'))
+})
+
 test('a mark after the last word does not hide the result', () => {
   for (const [typed, text] of [['كيف حالك؟', 'كيف حالك'], ['القاهره،', 'القاهرة'], ['سلام۔', 'سلام'], ['東京。', '東京'], ['नमस्ते।', 'नमस्ते'], ['ሰላም።', 'ሰላም'], ['Cairo?', 'Cairo'], ['cairo ...', 'New Cairo'], ['hello…', 'Hello']]) {
     assert.ok(includes(text, typed), typed); assert.ok(score(text, typed) > 0, typed)
