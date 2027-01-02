@@ -204,19 +204,21 @@ def _joined(text, typed):
 
 
 def _letter_like(c):
-    return bool(c) and category(c)[0] in "LMN"
+    return category(c)[0] in "LMN"
 
 
 def _has_three_letters(text, start):
     count = 0
     for ch in text[start:]:
         kind = category(ch)[0]
-        if kind == "L":
-            count += 1
-            if count >= 3:
-                return True
-        elif kind != "M" and ch != "\u0640":
+        # The tatweel only stretches a word, but Unicode calls it a letter.
+        if kind == "M" or ch == "\u0640":
+            continue
+        if kind != "L":
             return False
+        count += 1
+        if count == 3:
+            return True
     return False
 
 
@@ -226,7 +228,8 @@ def _without_articles(text):
     i = 0
     changed = False
     while i < len(text):
-        if text[i] in "\u0627\u0671" and not _letter_like(out[-1] if out else ""):
+        # The letter before is read from the text: الالعاب (the games) loses one article, not two.
+        if text[i] in "\u0627\u0671" and not (i and _letter_like(text[i - 1])):
             cluster = i + 1
             while cluster < len(text) and category(text[cluster])[0] == "M":
                 cluster += 1
