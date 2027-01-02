@@ -1,16 +1,16 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-02",
  "languages": 75,
- "examples": 281,
+ "examples": 282,
  "rows": [
   {
    "name": "cmdk",
    "settings": "the default filter",
    "version": "1.1.1",
-   "downloads": 223963483,
+   "downloads": 222081695,
    "alone": {
     "passed": 2,
-    "missed": 162,
+    "missed": 163,
     "confused": 16,
     "failing": {
      "ak": [
@@ -76,6 +76,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -1075,10 +1080,10 @@
    "name": "fuzzysort",
    "settings": "fuzzysort.go()",
    "version": "4.1.0",
-   "downloads": 100436320,
+   "downloads": 99224856,
    "alone": {
     "passed": 32,
-    "missed": 83,
+    "missed": 84,
     "confused": 3,
     "failing": {
      "ak": [
@@ -1154,6 +1159,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -1663,10 +1673,10 @@
    "name": "fuse.js",
    "settings": "ignoreDiacritics, threshold 0, ignoreLocation",
    "version": "7.5.0",
-   "downloads": 88158563,
+   "downloads": 85375042,
    "alone": {
     "passed": 25,
-    "missed": 98,
+    "missed": 99,
     "confused": 18,
     "failing": {
      "ak": [
@@ -1722,6 +1732,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -2418,10 +2433,10 @@
    "name": "remove-accents",
    "settings": "on both sides, then toLowerCase()",
    "version": "0.5.0",
-   "downloads": 72573340,
+   "downloads": 70576160,
    "alone": {
     "passed": 26,
-    "missed": 116,
+    "missed": 117,
     "confused": 3,
     "failing": {
      "ak": [
@@ -2497,6 +2512,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -3124,10 +3144,10 @@
    "name": "react-select",
    "settings": "the default filter",
    "version": "5.10.2",
-   "downloads": 51428915,
+   "downloads": 49550096,
    "alone": {
     "passed": 24,
-    "missed": 118,
+    "missed": 119,
     "confused": 0,
     "failing": {
      "am": [
@@ -3191,6 +3211,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -3848,10 +3873,10 @@
    "name": "minisearch",
    "settings": "prefix search",
    "version": "7.3.0",
-   "downloads": 31929307,
+   "downloads": 31866465,
    "alone": {
     "passed": 1,
-    "missed": 177,
+    "missed": 178,
     "confused": 0,
     "failing": {
      "ak": [
@@ -3927,6 +3952,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -4944,10 +4974,10 @@
    "name": "diacritics",
    "settings": "on both sides, then toLowerCase()",
    "version": "1.3.0",
-   "downloads": 21196490,
+   "downloads": 20616017,
    "alone": {
     "passed": 25,
-    "missed": 114,
+    "missed": 115,
     "confused": 0,
     "failing": {
      "am": [
@@ -5011,6 +5041,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -5627,10 +5662,10 @@
    "name": "match-sorter",
    "settings": "threshold CONTAINS",
    "version": "8.4.10",
-   "downloads": 20565574,
+   "downloads": 20101187,
    "alone": {
     "passed": 28,
-    "missed": 104,
+    "missed": 105,
     "confused": 3,
     "failing": {
      "ak": [
@@ -5686,6 +5721,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -6355,7 +6395,7 @@
    "downloads": 5552845,
    "alone": {
     "passed": 23,
-    "missed": 87,
+    "missed": 88,
     "confused": 17,
     "failing": {
      "ak": [
@@ -6426,6 +6466,11 @@
       [
        "كتاب",
        "كـــتاب",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -7586,7 +7631,7 @@
    "downloads": 8236,
    "alone": {
     "passed": 27,
-    "missed": 109,
+    "missed": 110,
     "confused": 0,
     "failing": {
      "ak": [
@@ -7662,6 +7707,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -8240,7 +8290,7 @@
    "downloads": 251,
    "alone": {
     "passed": 28,
-    "missed": 87,
+    "missed": 88,
     "confused": 1,
     "failing": {
      "ak": [
@@ -8286,6 +8336,11 @@
       [
        "مسئول",
        "مسؤول",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -8786,7 +8841,7 @@
    "native": true,
    "alone": {
     "passed": 30,
-    "missed": 81,
+    "missed": 82,
     "confused": 3,
     "failing": {
      "ak": [
@@ -8837,6 +8892,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -9308,7 +9368,7 @@
    "native": true,
    "alone": {
     "passed": 22,
-    "missed": 119,
+    "missed": 120,
     "confused": 4,
     "failing": {
      "ak": [
@@ -9384,6 +9444,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
@@ -10041,7 +10106,7 @@
    "native": true,
    "alone": {
     "passed": 21,
-    "missed": 110,
+    "missed": 111,
     "confused": 18,
     "failing": {
      "ak": [
@@ -10097,6 +10162,11 @@
       [
        "الله",
        "ﷲ",
+       0
+      ],
+      [
+       "الله",
+       "ٱلله",
        0
       ],
       [
