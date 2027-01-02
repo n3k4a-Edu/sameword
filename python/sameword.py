@@ -295,3 +295,10 @@ def includes(text, typed, *, chinese=False):
     while end and (typed[end - 1].isspace() or typed[end - 1] in _TERMINAL):
         end -= 1
     return end < len(typed) and includes(text, typed[:end], chinese=chinese)
+
+
+def same(text, typed, *, chinese=False):
+    """Return whether two strings are the same word using any supported spelling."""
+    text = ("" if text is None else str(text)).strip()
+    typed = ("" if typed is None else str(typed)).strip()
+    return any(key == needle for key, needle in _pairs(_forms(text, chinese), _forms(typed, chinese)))

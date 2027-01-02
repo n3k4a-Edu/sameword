@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unicodedata import normalize
 
-from sameword import _forms, _pairs, fold, folds, includes
+from sameword import _forms, _pairs, fold, folds, includes, same
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -55,6 +55,37 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(list(together(letters)), alphabet["together"])
                 for digits in alphabet.get("digits", []):
                     self.assertEqual(fold(digits), "0123456789")
+
+    def test_same_whole_words(self):
+        for a, b in [
+            ("أحمد", "احمد"),
+            ("Müller", "MUELLER"),
+            (" Zoë ", "zoe"),
+            ("น้ำ", "นำ้"),
+            ("ນ້ຳ", "ນຳ້"),
+            ("مسئول", "مَسْؤُول"),
+            ("رييس", "رَئِيس"),
+            ("Жути", "žuti"),
+            ("Đorđe", "Ђорђе"),
+        ]:
+            with self.subTest(a=a, b=b):
+                self.assertTrue(same(a, b), f"{a} is the same as {b}")
+                self.assertTrue(same(b, a), f"{b} is the same as {a}")
+        for a, b in [
+            ("أحمد", "احمدي"),
+            ("น้ำ", "นำ"),
+            ("мои", "мо\u0438\u0306\u0301"),
+            ("роза", "рожа"),
+            ("сок", "шок"),
+            ("зал", "жал"),
+            ("час", "цас"),
+            ("الشرقاوي", "شرقاوي"),
+        ]:
+            with self.subTest(a=a, b=b):
+                self.assertFalse(same(a, b), f"{a} is not the same as {b}")
+                self.assertFalse(same(b, a), f"{b} is not the same as {a}")
+        self.assertFalse(same("漢語", "汉语"))
+        self.assertTrue(same("漢語", "汉语", chinese=True))
 
     def test_search_boundaries(self):
         self.assertFalse(includes("an apple", "ana"))
